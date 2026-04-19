@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: gk-club-management-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3007
+      - key: DATA_DIR
+        value: /app/data
+      - key: TRUST_PROXY
+        value: 1
+      - key: CORS_ORIGINS
+        value: https://gk-club-management.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_SECRET
+        generateValue: true
+      - key: SEED_SUPER_ADMIN_USERNAME
+        value: club_master
+      - key: SEED_SUPER_ADMIN_PASSWORD
+        sync: false
